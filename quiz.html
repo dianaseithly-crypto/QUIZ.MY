@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QUIZ.MY - Pro Quiz</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+  margin: 0;
+}
+
+header {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.quiz-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.question {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+#result {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.progress-container {
+  width: 100%;
+  background: #ddd;
+  height: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #2563eb;
+  border-radius: 10px;
+}
+
+#timer {
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>QUIZ.MY - Multimedia Quiz</header>
+
+<div class="quiz-container">
+
+<h3 id="timer">Time Left: 300s</h3>
+
+<div class="progress-container">
+  <div id="progressBar"></div>
+</div>
+
+<form id="quizForm"></form>
+
+<button onclick="playClick(); submitQuiz()">Submit Quiz</button>
+<button onclick="goToMenu()">⬅ Back to Menu</button>
+
+<div id="result"></div>
+
+<button id="retryBtn" onclick="restartQuiz()" style="display:none;">🔄 Try Again</button>
+
+</div>
+
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+
+/* ================= SOUND ================= */
+function playClick(){
+  let s = document.getElementById("clickSound");
+  if(s){
+    s.currentTime = 0;
+    s.play().catch(()=>{});
+  }
+}
+
+/* ================= QUESTIONS ================= */
+const questions = [
+{question:"Which is NOT multimedia element?", options:["Text","Audio","Spreadsheet","Video"], answer:"Spreadsheet"},
+{question:"HTML stands for?", options:["HyperText Markup Language","HighText Machine Language","None","Other"], answer:"HyperText Markup Language"},
+{question:"CSS is used for?", options:["Styling","Database","Server","Network"], answer:"Styling"},
+{question:"JavaScript is used for?", options:["Interactivity","Structure","Design","Hosting"], answer:"Interactivity"},
+{question:"Image tag?", options:["<img>","<image>","<pic>","<src>"], answer:"<img>"},
+{question:"MP3 is?", options:["Audio","Video","Image","Text"], answer:"Audio"},
+{question:"PNG used for?", options:["Images","Audio","Video","Text"], answer:"Images"},
+{question:"Web protocol?", options:["HTTP","FTP","SMTP","POP3"], answer:"HTTP"},
+{question:"Hyperlink tag?", options:["<a>","<link>","<url>","<href>"], answer:"<a>"},
+{question:"Video format?", options:["MP4","MP3","PNG","GIF"], answer:"MP4"},
+{question:"NOT programming language?", options:["HTML","Python","Java","C++"], answer:"HTML"},
+{question:"Text color CSS?", options:["color","font","text","bg"], answer:"color"},
+{question:"Table tag?", options:["<table>","<tab>","<grid>","<chart>"], answer:"<table>"},
+{question:"GIF supports?", options:["Animation","Audio","Video","Text"], answer:"Animation"},
+{question:"Paragraph tag?", options:["<p>","<text>","<pg>","<para>"], answer:"<p>"},
+{question:"Background color CSS?", options:["background-color","bg","color","background"], answer:"background-color"},
+{question:"Heading tag?", options:["<h1> to <h6>","<head>","<title>","<heading>"], answer:"<h1> to <h6>"},
+{question:"Audio measured in?", options:["Decibels","Pixels","Frames","Bytes"], answer:"Decibels"},
+{question:"Vector software?", options:["Illustrator","Audacity","Excel","Word"], answer:"Illustrator"},
+{question:"Image source attribute?", options:["src","href","alt","link"], answer:"src"},
+{question:"Font size CSS?", options:["font-size","size","text","fontsize"], answer:"font-size"},
+{question:"Line break tag?", options:["<br>","<lb>","<break>","<newline>"], answer:"<br>"},
+{question:"Form tag?", options:["<form>","<input>","<submit>","<button>"], answer:"<form>"},
+{question:"Bold CSS?", options:["font-weight","bold","text","weight"], answer:"font-weight"},
+{question:"Ordered list?", options:["<ol>","<ul>","<li>","<list>"], answer:"<ol>"},
+{question:"Video tag?", options:["<video>","<movie>","<media>","<vid>"], answer:"<video>"},
+{question:"Text align CSS?", options:["text-align","align","alignment","font-align"], answer:"text-align"},
+{question:"Metadata tag?", options:["<meta>","<data>","<info>","<head>"], answer:"<meta>"},
+{question:"Checkbox HTML?", options:["<input type='checkbox'>","<check>","<box>","<cb>"], answer:"<input type='checkbox'>"}
+];
+
+/* ================= SHUFFLE ================= */
+questions.sort(() => Math.random() - 0.5);
+
+/* ================= LOAD QUIZ ================= */
+function loadQuiz(){
+  let form = document.getElementById("quizForm");
+  form.innerHTML = "";
+
+  questions.forEach((q,i)=>{
+    let div = document.createElement("div");
+    div.className = "question";
+    div.id = "q"+i;
+
+    div.innerHTML = `<b>${i+1}. ${q.question}</b>`;
+
+    q.options.forEach(opt=>{
+      let label = document.createElement("label");
+
+      let input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q"+i;
+      input.value = opt;
+      input.onclick = updateProgress;
+
+      label.appendChild(input);
+      label.append(" " + opt);
+
+      div.appendChild(document.createElement("br"));
+      div.appendChild(label);
+    });
+
+    form.appendChild(div);
+  });
+}
+
+/* ================= PROGRESS ================= */
+function updateProgress(){
+  let answered = document.querySelectorAll("input:checked").length;
+  let percent = (answered / questions.length) * 100;
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+/* ================= TIMER ================= */
+let time = 300;
+let timer = setInterval(()=>{
+  time--;
+  document.getElementById("timer").innerText = "Time Left: " + time + "s";
+
+  if(time <= 20){
+    clearInterval(timer);
+    submitQuiz();
+  }
+},1000);
+
+/* ================= SUBMIT ================= */
+function submitQuiz(){
+  clearInterval(timer);
+
+  let score = 0;
+
+  questions.forEach((q,i)=>{
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    let box = document.getElementById("q"+i);
+
+    if(selected){
+      if(selected.value === q.answer){
+        score++;
+        box.style.background = "#d4edda";
+      } else {
+        box.style.background = "#f8d7da";
+      }
+    }
+  });
+
+  let percent = ((score/questions.length)*100).toFixed(2);
+  let grade = percent >= 80 ? "A" :
+              percent >= 60 ? "B" :
+              percent >= 40 ? "C" : "FAIL";
+
+  document.getElementById("result").innerHTML =
+    `Score: ${score}/${questions.length}<br>
+     Percentage: ${percent}%<br>
+     Grade: ${grade}`;
+
+  localStorage.setItem("score", score);
+  localStorage.setItem("percent", percent);
+  localStorage.setItem("grade", grade);
+
+  document.getElementById("retryBtn").style.display = "inline-block";
+
+  setTimeout(()=>{
+    window.location.href = "certificate.html";
+  },4000);
+}
+
+/* ================= RESTART ================= */
+function restartQuiz(){
+  location.reload();
+}
+
+/* ================= MENU NAV ================= */
+function goToMenu(){
+  let confirmLeave = confirm("Leaving now will discard your progress. Do you still want to return to the menu?");
+  if(confirmLeave){
+    window.location.href = "menu.html";
+  }
+}
+
+/* ================= INIT ================= */
+loadQuiz();
+
+</script>
+
+</body>
+</html>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ.MY - Help</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+    .help-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h2 { color: #1e3a8a; margin-bottom: 15px; }
+    p, ul { color: #374151; margin-bottom: 20px; }
+    ul { list-style: disc; padding-left: 20px; }
+    button {
+      background: #2563eb; color: white; border: none;
+      padding: 12px 20px; border-radius: 6px; font-size: 1em;
+      cursor: pointer; transition: background 0.3s ease; margin-top: 20px;
+    }
+    button:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+
+<header>❓ QUIZ.MY - Help</header>
+
+<div class="help-container">
+  <h2>How to Use QUIZ.MY</h2>
+  <ul>
+    <li>Login with your <b>Student Name</b> and <b>Student ID</b>.</li>
+    <li>Navigate to the <b>Main Menu</b> to access quizzes, lessons, leaderboard, and certificate.</li>
+    <li>Click <b>Start Quiz</b> to answer multimedia questions.</li>
+    <li>Check your score in the <b>Leaderboard</b> section.</li>
+    <li>Review <b>Learning Materials</b> to strengthen your knowledge.</li>
+    <li>Print your <b>Certificate</b> after completing the quiz.</li>
+  </ul>
+
+  <h2>Need More Help?</h2>
+  <p>If you encounter issues, please contact your instructor or technical support team.</p>
+
+  <button onclick="playClick(); setTimeout(()=>location.href='menu.html',400)">Back to Menu</button>
+</div>
+
+<audio id="clickSound" src="click.mp3"></audio>
+<script>
+function playClick() {
+  const sound = document.getElementById("clickSound");
+  if (sound) { sound.currentTime = 0; sound.play().catch(()=>{}); }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ.MY - Introduction</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 200px;
+      margin-bottom: 10px;
+    }
+
+    .banner {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #2563eb;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 1em;
+      color: #374151;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="um_logo.png" class="logo" alt="UM Logo">
+  <div class="banner">Unleash Your Potential – Learn Anytime, Anywhere!</div>
+  <h1>QUIZ.MY</h1>
+  <p>Welcome, <span id="studentName"></span> 👋</p>
+  <p>This system helps you learn multimedia concepts and test your knowledge interactively.Start your journey now !</p>
+  <button onclick="playClick(); setTimeout(()=>location.href='menu.html',400)">Continue to Main Menu</button>
+</div>
+
+<!-- Click sound -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+function playClick() {
+  const sound = document.getElementById("clickSound");
+  if (sound) {
+    sound.currentTime = 0;
+    sound.volume = 1.0;
+    sound.play().catch(err => console.log("Audio error:", err));
+  }
+}
+
+window.onload = function() {
+  const name = localStorage.getItem("studentName");
+  document.getElementById("studentName").textContent = name ? name : "Student";
+};
+</script>
+<footer>
+  © 2026 QUIZ.MY | Designed for Interactive Learning
+</footer>
+
+
+</body>
+</html>
+

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ.MY - Lessons</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+    }
+
+    .layout { display: flex; }
+
+    .sidebar {
+      width: 260px;
+      background: #1f3c88;
+      color: white;
+      height: 100vh;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 15px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      margin: 8px 0;
+      background: #162c63;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar button:hover {
+      background: #0f1f3f;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: left;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #ddd;
+      height: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1f3c88;
+      width: 0%;
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>📘 Multimedia Course</h3>
+
+    <button onclick="playClick(); loadContent('intro')">Introduction</button>
+    <button onclick="playClick(); loadContent('elements')">Elements</button>
+    <button onclick="playClick(); loadContent('advantages')">Advantages</button>
+    <button onclick="playClick(); loadContent('categories')">Categories</button>
+    <button onclick="playClick(); loadContent('applications')">Applications</button>
+    <button onclick="playClick(); loadContent('stages')">Development Stages</button>
+    <button onclick="playClick(); loadContent('activity')">Activity</button>
+
+    <br><br>
+    <button onclick="playClick(); setTimeout(()=>location.href='menu.html',200)">⬅ Back to Menu</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="progress-bar">
+      <div id="progress" class="progress-fill"></div>
+    </div>
+
+    <div id="lessonContent" class="card">
+      <h2>Welcome</h2>
+      <p>Select a topic from the sidebar to start learning in 'QUIZ.MY'. Step into the digital classroom — where every click unlocks new knowledge.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Click sound -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+function playClick() {
+  const sound = document.getElementById("clickSound");
+  if (sound) {
+    sound.currentTime = 0;
+    sound.volume = 1.0;
+    sound.play().catch(err => console.log("Audio error:", err));
+  }
+}
+
+let viewed = new Set();
+
+function updateProgress(){
+  let percent = (viewed.size / 7) * 100;
+  document.getElementById("progress").style.width = percent + "%";
+}
+
+function loadContent(topic){
+  viewed.add(topic);
+  updateProgress();
+
+  let content = "";
+
+  if(topic === "intro"){
+    content = `
+      <h2>Introduction</h2>
+      <p>Multimedia has become an inevitable part of any presentation. It is widely used in entertainment, education, and online platforms.</p>
+      <h3>Definition</h3>
+      <p>Multimedia is a medium of communication that combines multiple forms of content—text, graphics, audio, video, and animation—to convey information in an engaging and interactive manner. It is often computer-assisted, allowing users to navigate, interact, and manipulate the content. The term "multimedia" comes from "multi" (many) and "media" (tools for communication), reflecting the use of various media types to enhance information delivery.</p>
+      <p>A multimedia system processes, stores and presents multimedia data digitally.</p>
+      <p> Multimedia as name suggests is the combination of Multi and Media that is many types of media (hardware/software) used for communication of information.</p>
+     
+    `;
+  }
+  else if(topic === "elements"){
+    content = `
+      <h2>Elements of Multimedia</h2>
+      <ul>
+        <li>Text</li>
+        <p> All multimedia productions contain some amount of text. The text can have various types of fonts and sizes to suit the profession presentation of the multimedia software.<p>
+        <li>Graphics</li>
+        <p>Graphics make the multimedia application attractive. In many cases people do not like reading large amount of textual matter on the screen. Therefore, graphics are used more often than text to explain a concept, present background information etc.<p>
+        <li>Audio</li>
+        <p> A multimedia application may require the use of speech, music and sound effects. These are called audio or sound element of multimedia.Speech is also a perfect way for teaching. Audio are of analog and digital types. Analog audio or sound refers to the original sound signal. Computer stores the sound in digital form. Therefore, the sound used in multimedia application is digital audio.<p>
+        <li>Video</li>
+        <p> The term video refers to the moving picture, accompanied by sound such as a picture in television. Video element of multimedia application gives a lot of information in small duration of time. Digital video is useful in multimedia application for showing real life objects. Video have highest performance demand on the computer memory and on the bandwidth if placed on the internet. Digital video files can be stored like any other files in the computer and the quality of the video can still be maintained. The digital video files can be transferred within a computer network. The digital video clips can be edited easily.<p>
+        <li>Animation</li>
+        <p> Animation is a process of making a static image look like it is moving. An animation is just a continuous series of still images that are displayed in a sequence. The animation can be used effectively for attracting attention. Animation also makes a presentation light and attractive. Animation is very popular in multimedia application. <p>
+      </ul>
+      <p>Multimedia allows integration of all these elements into one system.</p>
+    `;
+  }
+  else if(topic === "advantages"){
+    content = `
+      <h2>Advantages of Multimedia</h2>
+      <ol>
+        <li>Enhances presentations</li>
+        <li>Flexible communication tool</li>
+        <li>Supports teamwork</li>
+        <li>Improves memory retention</li>
+        <li>Supports large audience</li>
+        <li>Encourages interactivity</li>
+        <li>Increases interest</li>
+        <li>Easy to learn</li>
+      </ol>
+    `;
+  }
+  else if(topic === "categories"){
+    content = `
+      <h2>Categories of Multimedia</h2>
+      <p> Multimedia can be categorized into various types, including linear, non-linear, interactive, and more, each serving distinct purposes in communication and engagement.<p>
+      <h3>Linear Multimedia</h3>
+      <p>Definition: This type of multimedia is presented in a fixed sequence, where users have no control over the flow of information.</p>
+      <p>Examples: Movies, slideshows, and traditional presentations. Users passively consume the content from start to finish without interaction.<p>
+      <h3>Non-Linear Multimedia</h3>
+      <p>Definition: Also known as interactive multimedia, this category allows users to navigate through content at their own pace and in any order they choose.<p>
+      <p>Examples: Websites, video games, and interactive tutorials. Users can click on links, make choices, and explore content dynamically.</p>
+      <h4>Interactive Multimedia:</h4>
+      <p>Definition: This type engages users by allowing them to interact with the content, making choices that affect the outcome or flow of information.<p>
+      <p>Examples: Educational software, simulations, and interactive games. This format promotes active learning and engagement.<p>
+      <h5>Multimedia Learning Presentations:</h5>
+      <p>Definition: These presentations combine various multimedia elements (text, images, audio, video, and animation) to enhance the learning experience.<p>
+      <p>Examples: E-learning modules and educational videos that integrate multiple media types to convey information effectively.<p>
+    `;
+  }
+  else if(topic === "applications"){
+    content = `
+      <h2>Applications of Multimedia</h2>
+      <ul>
+        <li><b>Business:</b> Advertising & marketing</li>
+        <li><b>Education:</b> E-learning systems</li>
+        <li><b>Entertainment:</b> Games, movies</li>
+        <li><b>Medicine:</b> Simulation & research</li>
+        <li><b>Public Places:</b> Information kiosks</li>
+        <li><b>Virtual Reality:</b> Simulated environments</li>
+      </ul>
+    `;
+  }
+  else if(topic === "stages"){
+    content = `
+      <h2>Stages of Multimedia Development</h2>
+<p>The multimedia development process typically involves several key stages: project conceptualization, planning and costing, design and production, testing, and delivery.<p>
+      <ol>
+        <li><b>Planning:</b> In this stage, the project idea is refined, and a detailed plan is created. This includes:</li>
+        <p>Defining objectives: What the project aims to achieve.<p>
+        <p>Identifying the target audience: Understanding who will use the multimedia product.<p>
+        <p>Budgeting: Estimating costs for resources, time, and materials needed for development.<p>
+        <p>Creating a timeline: Establishing a schedule for project milestones.<p>
+        <li><b>Designing:</b> Create layout and structure</li>
+        <p>Once planning is complete, the design and production phase begins. This involves:<p>
+        <p>Storyboarding: Creating a visual outline of the project to guide the development process.<p>
+        <p>Graphic and multimedia design: Developing visual elements, audio, and video content.<p>
+        <p>Integration: Combining all elements into a cohesive product, ensuring that they work together seamlessly.<p>
+        <li><b>Testing:</b> Testing is crucial to ensure the multimedia product functions as intended. This includes:</li>
+        <p>Quality assurance: Checking for bugs and ensuring that all features work correctly.<p>
+        <p>User testing: Gathering feedback from actual users to see if the product meets their needs and expectations.<p>
+        <li><b>Delivering:</b> The final stage involves distributing the completed multimedia product. This may include:</li>
+        <p>Final adjustments: Making any last-minute changes based on testing feedback.<p>
+        <p>Deployment: Releasing the product to the intended audience, whether through online platforms, physical media, or other means. 
+        <p>These stages are essential for ensuring that multimedia projects are well-planned, effectively executed, and meet the needs of users and clients alike. Each stage builds upon the previous one, contributing to the overall success of the project.
+      </ol>
+    `;
+  }
+  else if(topic === "activity"){
+    content = `
+      <h2>Activity</h2>
+      <p>Choose one project and apply development stages:</p>
+      <ul>
+        <li>Design poster</li>
+        <li>Design logo</li>
+        <li>Design brochure</li>
+        <li>Design flash card</li>
+      </ul>
+    `;
+  }
+
+  document.getElementById("lessonContent").innerHTML = content;
+}
+</script>
+
+</body>
+</html>

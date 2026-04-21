@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.certificate {
+  max-width: 800px;
+  margin: 60px auto;
+  background: white;
+  padding: 40px;
+  border: 10px solid #1f3c88;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.name {
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: underline;
+  margin: 15px 0;
+}
+
+.info {
+  font-size: 18px;
+  margin: 10px;
+}
+
+.pass {
+  font-size: 22px;
+  font-weight: bold;
+  color: green;
+}
+
+.fail {
+  font-size: 22px;
+  font-weight: bold;
+  color: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="certificate">
+
+<h1>CERTIFICATE OF COMPLETION</h1>
+
+<p class="info">This is awarded to</p>
+
+<div class="name" id="studentName"></div>
+
+<p class="info">Student ID: <b id="studentID"></b></p>
+
+<p class="info">Score: <b id="score"></b> / 5</p>
+
+<p class="info">Percentage: <b id="percent"></b>%</p>
+
+<div id="status"></div>
+
+<p class="info">Completed QUIZ.MY Assessment System</p>
+
+<button onclick="window.print()">Print Certificate</button>
+<button onclick="location.href='menu.html'">Back to Home</button>
+
+</div>
+
+<script>
+let name = localStorage.getItem("studentName");
+let id = localStorage.getItem("studentID");
+let score = localStorage.getItem("score");
+let percent = localStorage.getItem("percent");
+
+document.getElementById("studentName").innerText = name;
+document.getElementById("studentID").innerText = id;
+document.getElementById("score").innerText = score;
+document.getElementById("percent").innerText = percent;
+
+// PASS / FAIL logic
+let status = document.getElementById("status");
+
+if(percent >= 60){
+  status.innerHTML = "<div class='pass'>PASS 🎉</div>";
+} else {
+  status.innerHTML = "<div class='fail'>FAIL ❌</div>";
+}
+</script>
+
+</body>
+</html>

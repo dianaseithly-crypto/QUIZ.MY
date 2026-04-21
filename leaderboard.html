@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QUIZ.MY - Leaderboard</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+  margin: 0;
+}
+
+header {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #2563eb;
+  color: white;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.rank1 {
+  background: #d4edda;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>QUIZ.MY - Leaderboard</header>
+
+<div class="container">
+
+<h2>🏆 Top Student Scores</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Name</th>
+      <th>Student ID</th>
+      <th>Score</th>
+      <th>Percentage</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+
+  <tbody id="leaderboardBody"></tbody>
+</table>
+
+<button onclick="goMenu()">⬅ Back to Menu</button>
+
+</div>
+
+<script>
+
+// LOAD LEADERBOARD
+function loadLeaderboard(){
+  let data = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  // sort highest score first
+  data.sort((a,b) => b.score - a.score);
+
+  let table = document.getElementById("leaderboardBody");
+  table.innerHTML = "";
+
+  data.forEach((item,index)=>{
+    let row = document.createElement("tr");
+
+    if(index === 0) row.classList.add("rank1");
+
+    row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${item.name}</td>
+      <td>${item.id}</td>
+      <td>${item.score}</td>
+      <td>${item.percent}%</td>
+      <td>${item.date}</td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
+// BACK TO MENU
+function goMenu(){
+  window.location.href = "menu.html";
+}
+
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>
+window

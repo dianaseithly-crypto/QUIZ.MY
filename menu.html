@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ.MY - Main Menu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #374151;
+      font-size: 0.95em;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+<header>QUIZ.MY - Main Menu</header>
+
+<div class="welcome" id="welcomeMessage"></div>
+
+<div class="menu-container">
+  <div class="card" onclick="playClick(); setTimeout(()=>location.href='quiz.html',200)">
+    <h2>📝 Start Quiz</h2>
+    <p>Test your knowledge with interactive questions.</p>
+  </div>
+
+  <div class="card" onclick="playClick(); setTimeout(()=>location.href='lesson.html',200)">
+    <h2>📚 Learning Materials</h2>
+    <p>Review multimedia lessons and study guides.</p>
+  </div>
+
+  <div class="card" onclick="playClick(); setTimeout(()=>location.href='leaderboard.html',200)">
+    <h2>🏆 Leaderboard</h2>
+    <p>See top scores and challenge your friends.</p>
+  </div>
+
+  <div class="card" onclick="playClick(); setTimeout(()=>location.href='help.html',200)">
+    <h2>❓ Help</h2>
+    <p>Get instructions and support for using QUIZ.MY.</p>
+  </div>
+
+  <div class="card" onclick="playClick(); setTimeout(()=>location.href='certificate.html',200)">
+    <h2>🎓 Certificate</h2>
+    <p>Download and print your achievement certificate.</p>
+  </div>
+</div>
+
+<footer>
+  © 2026 QUIZ.MY | Designed for Interactive Learning
+</footer>
+
+<!-- Click sound -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+function playClick() {
+  const sound = document.getElementById("clickSound");
+  if (sound) {
+    sound.currentTime = 0;
+    sound.volume = 1.0;
+    sound.play().catch(err => console.log("Audio error:", err));
+  }
+}
+
+window.onload = function() {
+  const name = localStorage.getItem("studentName");
+  const id = localStorage.getItem("studentID");
+  const welcomeMessage = document.getElementById("welcomeMessage");
+
+  if(name && id) {
+    welcomeMessage.textContent = `Welcome, ${name} (ID: ${id}) 👋`;
+  } else {
+    welcomeMessage.textContent = "Welcome to QUIZ.MY!";
+  }
+};
+</script>
+
+</body>
+</html>
+
+

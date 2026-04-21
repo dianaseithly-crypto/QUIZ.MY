@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ.MY - Login</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 200px;
+      margin-bottom: 10px;
+    }
+
+    .banner {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #2563eb;
+      margin: 10px 0;
+    }
+
+    .subtitle {
+      font-size: 1em;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="um_logo.png" class="logo" alt="UM Logo">
+  <div class="banner">Unleash Your Potential – Learn Anytime, Anywhere!”</div>
+  <h1>QUIZ.MY</h1>
+  <div class="subtitle">BY SITI NORDIANA BINTI RAMLI</div>
+  <p> e-Learning & Assessment System</p>
+
+  <input type="text" id="studentName" placeholder="Student Name">
+  <input type="text" id="studentID" placeholder="Student ID">
+  <button onclick="playClick(); setTimeout(()=>login(),400)">Login</button>
+  <div id="errorMsg" class="error"></div>
+</div>
+
+<!-- Click sound -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+function playClick() {
+  const sound = document.getElementById("clickSound");
+  if (sound) {
+    sound.currentTime = 400;
+    sound.volume = 1.0;
+    sound.play().catch(err => console.log("Audio error:", err));
+  }
+}
+
+function login() {
+  const name = document.getElementById("studentName").value.trim();
+  const id = document.getElementById("studentID").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
+
+  if(name === "" || id === "") {
+    errorMsg.textContent = "⚠️ Please enter both your name and student ID.";
+    return;
+  }
+
+  localStorage.setItem("studentName", name);
+  localStorage.setItem("studentID", id);
+
+  window.location.href = "intro.html";
+}
+</script>
+</body>
+</html>
